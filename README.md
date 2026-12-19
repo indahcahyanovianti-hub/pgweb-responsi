@@ -64,26 +64,10 @@ Pada pengujian lokal, sebanyak **102 rekaman** berhasil diimpor ke MySQL. Jumlah
 
 Importer membatasi akses HTTP hanya dari komputer lokal (`127.0.0.1` atau `::1`). Jangan menghapus pembatasan tersebut jika file importer masih disimpan.
 
-## Struktur Folder
-
-pgweb-responsi/
-├── api/
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── screenshots/
-├── config/
-├── includes/
-├── database.sql
-├── index.php
-├── map.php
-├── data.php
-└── README.md
-```
-
 ## Pengembang
 
-**Indah Cahya Novianti**  
+**Indah Cahya Novianti**
+
 NIM: 25/565798/SV/26994  
-Program Studi Sarjana Terapan Sistem Informasi Geografis  
+Program Studi: Sarjana Terapan Sistem Informasi Geografis  
 Universitas Gadjah Mada
