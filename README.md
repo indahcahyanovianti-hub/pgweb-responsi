@@ -66,30 +66,18 @@ Importer membatasi akses HTTP hanya dari komputer lokal (`127.0.0.1` atau `::1`)
 
 ## Struktur Folder
 
-```text
 pgweb-responsi/
 ├── api/
-│   └── schools.php
 ├── assets/
 │   ├── css/
-│   │   └── style.css
 │   ├── js/
-│   │   └── map.js
 │   └── screenshots/
-│       ├── landing-page.png
-│       ├── filter-peta.png
-│       └── peta-interaktif.png
 ├── config/
-│   └── database.php
 ├── includes/
-│   ├── footer.php
-│   ├── functions.php
-│   └── header.php
-├── data.php
 ├── database.sql
-├── import_spab.php
 ├── index.php
 ├── map.php
+├── data.php
 └── README.md
 ```
 
