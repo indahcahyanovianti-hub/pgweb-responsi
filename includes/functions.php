@@ -15,7 +15,7 @@ function appPdo(): ?PDO
 function getDashboardStats(): array
 {
     $db = appPdo();
-    $empty = ['total' => 0, 'kapanewon' => 0, 'years' => 0, 'latest' => [], 'byKapanewon' => []];
+    $empty = ['total' => 0, 'kapanewon' => 0, 'years' => 0, 'latest' => [], 'byKapanewon' => [], 'byAncaman' => []];
     if (!$db) return $empty;
 
     try {
@@ -34,11 +34,21 @@ function getDashboardStats(): array
         )->fetchAll();
 
         $byKapanewon = $db->query(
-            "SELECT COALESCE(NULLIF(kapanewon, ''), 'Tidak diketahui') AS kapanewon,
+            "SELECT COALESCE(NULLIF(TRIM(kapanewon), ''), 'Tidak diketahui') AS kapanewon,
                     COUNT(*) AS total
              FROM spab_schools
-             GROUP BY kapanewon
+             GROUP BY COALESCE(NULLIF(TRIM(kapanewon), ''), 'Tidak diketahui')
              ORDER BY total DESC, kapanewon ASC
+             LIMIT 8"
+        )->fetchAll();
+
+        // Kategori ditampilkan sesuai nilai asli pada kolom ancaman, tanpa klasifikasi tambahan.
+        $byAncaman = $db->query(
+            "SELECT COALESCE(NULLIF(TRIM(ancaman), ''), 'Tidak dicantumkan') AS ancaman,
+                    COUNT(*) AS total
+             FROM spab_schools
+             GROUP BY COALESCE(NULLIF(TRIM(ancaman), ''), 'Tidak dicantumkan')
+             ORDER BY total DESC, ancaman ASC
              LIMIT 8"
         )->fetchAll();
 
@@ -48,6 +58,7 @@ function getDashboardStats(): array
             'years' => (int)($stats['years'] ?? 0),
             'latest' => $latest,
             'byKapanewon' => $byKapanewon,
+            'byAncaman' => $byAncaman,
         ];
     } catch (PDOException $exception) {
         error_log('Dashboard query failed: ' . $exception->getMessage());

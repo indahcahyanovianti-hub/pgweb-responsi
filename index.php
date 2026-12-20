@@ -82,6 +82,31 @@ require __DIR__ . '/includes/header.php';
     <?php else: ?>
       <div class="empty-state mt-4">Ringkasan persebaran per kapanewon akan muncul setelah data berhasil diimpor.</div>
     <?php endif; ?>
+
+    <?php if ($stats['byAncaman']):
+      $maxByAncaman = max(array_map(static fn($item) => (int)$item['total'], $stats['byAncaman']));
+    ?>
+      <div class="distribution-card mt-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+          <div>
+            <div class="eyebrow">ATRIBUT DATA</div>
+            <h3 class="h5 fw-bold mt-2 mb-1">Jenis ancaman yang tercatat</h3>
+            <p class="small text-secondary mb-0">Pengelompokan berdasarkan nilai pada kolom ancaman di dataset sumber.</p>
+          </div>
+          <span class="small text-secondary">Maksimal 8 kategori terbanyak</span>
+        </div>
+        <?php foreach ($stats['byAncaman'] as $item):
+          $barWidth = $maxByAncaman > 0 ? round(((int)$item['total'] / $maxByAncaman) * 100, 1) : 0;
+        ?>
+          <div class="distribution-row">
+            <div class="distribution-label"><span><?= e($item['ancaman']) ?></span><strong><?= number_format((int)$item['total']) ?></strong></div>
+            <div class="distribution-track"><div class="distribution-bar threat-distribution-bar" style="width: <?= $barWidth ?>%"></div></div>
+          </div>
+        <?php endforeach; ?>
+        <p class="small text-secondary mt-3 mb-0">Kategori mengikuti pencatatan sumber data. Jumlah rekaman tidak menunjukkan tingkat risiko, intensitas ancaman, maupun jaminan keamanan sekolah.</p>
+      </div>
+    <?php endif; ?>
+
     <div class="row g-3 mt-4">
       <div class="col-md-4"><div class="feature-card"><div class="feature-number">01</div><h3>Pemetaan lokasi</h3><p>Jelajahi persebaran satuan pendidikan melalui peta interaktif berbasis LeafletJS.</p></div></div>
       <div class="col-md-4"><div class="feature-card"><div class="feature-number">02</div><h3>Perbandingan wilayah</h3><p>Lihat jumlah rekaman SPAB per kapanewon sebagai ringkasan persebaran dataset.</p></div></div>
