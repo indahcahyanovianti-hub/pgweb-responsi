@@ -13,7 +13,7 @@ SPAB MONITOR merupakan WebGIS tematik untuk mengeksplorasi persebaran Satuan Pen
 ![Filter Peta](assets/screenshots/filter-peta.png)
 
 ### Peta Interaktif
-![Peta Interaktif](assets/screenshots/peta-interaktif.png)
+![Peta Interaktif](assets/screenshots/peta-interaktif.png?v=2)
 
 ### Data Sekolah
 ![Data Sekolah](assets/screenshots/data-sekolah.png)
