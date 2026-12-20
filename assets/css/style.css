@@ -15,3 +15,79 @@
 .footer-name{font-family:'Manrope','DM Sans',sans-serif;font-size:16px;font-weight:800;color:var(--ink);margin-bottom:3px}
 .footer-source{border-top:1px solid var(--line)}
 @media(min-width:768px){.footer-author{text-align:right}}
+
+/* Ringkasan atribut ancaman: aksen visual berbeda, tetap mengikuti palet hijau proyek. */
+.threat-distribution-bar{background:linear-gradient(90deg,#8b7355,#c5a77e)}
+.distribution-label span{overflow-wrap:anywhere}
+
+/* Simbol peta tematik berdasarkan kategori ancaman yang tercatat. */
+.threat-marker-shell,
+.threat-cluster-shell { background: transparent; border: 0; }
+.threat-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  background: var(--threat-color, #176c57);
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 8%;
+  box-shadow: 0 3px 10px #122c2455;
+  transform: rotate(-45deg);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+.threat-marker > span { transform: rotate(45deg); }
+.threat-cluster {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--cluster-fill, #176c57);
+  box-shadow: 0 3px 12px #122c2450;
+  color: #20392f;
+  font-size: 12px;
+  font-weight: 800;
+}
+.threat-cluster > span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #fff;
+}
+.threat-popup .leaflet-popup-content-wrapper { padding: 0; overflow: hidden; }
+.threat-popup .leaflet-popup-content { margin: 0; width: 290px !important; }
+.popup-school { --threat-color: #176c57; padding: 15px 16px 13px; font-family: 'DM Sans', sans-serif; color: #273b33; font-size: 12px; line-height: 1.55; }
+.popup-school-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #edf1ee; }
+.popup-threat-symbol { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px; color: #fff; background: var(--threat-color); font-weight: 800; font-size: 14px; }
+.popup-head-copy { min-width: 0; }
+.popup-label { color: #6b7e74; font-size: 8px; letter-spacing: .1em; font-weight: 800; }
+.popup-threat-badge { display: inline-block; max-width: 205px; margin-top: 4px; padding: 3px 8px; border-radius: 20px; color: var(--threat-color); background: color-mix(in srgb, var(--threat-color) 11%, white); font-size: 10px; font-weight: 800; overflow-wrap: anywhere; }
+.popup-school-name { margin: 11px 0 3px; color: #1d3329; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.popup-school-meta { color: #718178; font-size: 11px; }
+.popup-divider { height: 1px; margin: 10px 0 8px; background: #edf1ee; }
+.popup-section-kicker { margin-bottom: 5px; color: #718178; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.popup-detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.popup-detail-row span { color: #77877f; }
+.popup-detail-row strong { max-width: 58%; color: #30443a; text-align: right; font-weight: 700; overflow-wrap: anywhere; }
+.popup-footnote { margin-top: 10px; padding-top: 8px; border-top: 1px solid #edf1ee; color: #87928c; font-size: 9px; line-height: 1.4; }
+.threat-legend-panel { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px #123b2908; }
+.threat-legend-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.threat-legend-summary { padding: 6px 10px; border-radius: 20px; background: #f1f6f2; color: #557066; font-size: 10px; font-weight: 700; }
+.threat-legend-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin-top: 16px; }
+.threat-legend-item { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: #f8faf8; }
+.threat-legend-dot { display: grid; place-items: center; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; color: #fff; background: var(--threat-color); font-size: 9px; font-weight: 800; }
+.threat-legend-name { flex: 1; min-width: 0; color: #506259; font-size: 11px; overflow-wrap: anywhere; }
+.threat-legend-item strong { color: #213b2f; font-size: 12px; }
+.threat-legend-empty { grid-column: 1 / -1; padding: 12px; color: #7b8982; font-size: 11px; }
+@media (max-width: 575px) {
+  .threat-legend-panel { padding: 16px; }
+  .threat-legend-list { grid-template-columns: 1fr; }
+  .threat-popup .leaflet-popup-content { width: 255px !important; }
+}
