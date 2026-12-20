@@ -6,8 +6,6 @@ SPAB MONITOR merupakan WebGIS tematik untuk mengeksplorasi persebaran Satuan Pen
 
 ## Preview Aplikasi
 
-## Preview Aplikasi
-
 ### Landing Page
 ![Landing Page](assets/screenshots/landing-page.png)
 
