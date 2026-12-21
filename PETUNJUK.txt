@@ -1,0 +1,10 @@
+PERBAIKAN FOTO SPAB MONITOR
+
+1. Ekstrak ZIP ini.
+2. Salin pgweb-responsi/index.php ke C:\xampp\htdocs\pgweb-responsi\index.php.
+3. Pilih Replace.
+4. Muat ulang halaman dengan Ctrl+F5.
+
+Foto pengganti berasal dari dokumentasi resmi BPBD Kabupaten Sleman pada artikel 26 Februari 2024 tentang pengukuhan tim siaga dan gladi lapang SPAB SD Negeri Soprayan. File foto full-size dipakai menggantikan thumbnail 300x174 piksel.
+
+Catatan: gambar dimuat dari server BPBD, sehingga memerlukan koneksi internet.

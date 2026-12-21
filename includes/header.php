@@ -7,11 +7,12 @@ $activePage = $activePage ?? '';
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="WebGIS persebaran Satuan Pendidikan Aman Bencana di Kabupaten Sleman.">
+  <meta name="description" content="SPAB MONITOR menyajikan persebaran dan atribut Satuan Pendidikan Aman Bencana di Kabupaten Sleman melalui WebGIS interaktif.">
+  <meta name="theme-color" content="#163f32">
   <title><?= e($pageTitle) ?> | SPAB MONITOR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <?php if (($includeLeaflet ?? false) === true): ?>
@@ -21,19 +22,23 @@ $activePage = $activePage ?? '';
   <?php endif; ?>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
-  <div class="container py-1">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
-      <span class="brand-mark">PS</span>
-      <span class="brand-name">SPAB <span>MONITOR</span></span>
+<nav class="navbar navbar-expand-lg site-navbar sticky-top">
+  <div class="container nav-container">
+    <a class="navbar-brand site-brand" href="index.php" aria-label="SPAB Monitor - Beranda">
+      <span class="brand-monogram">S<span>/</span></span>
+      <span class="brand-lockup">
+        <strong>SPAB MONITOR</strong>
+        <small>FIELD ATLAS <i>·</i> SLEMAN</small>
+      </span>
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
+    <button class="navbar-toggler site-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi">
+      <span class="navbar-toggler-icon"></span>
+    </button>
     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        <li class="nav-item"><a class="nav-link <?= $activePage === 'home' ? 'active' : '' ?>" href="index.php">Beranda</a></li>
-        <li class="nav-item"><a class="nav-link <?= $activePage === 'map' ? 'active' : '' ?>" href="map.php">Peta Interaktif</a></li>
-        <li class="nav-item"><a class="nav-link <?= $activePage === 'data' ? 'active' : '' ?>" href="data.php">Data Sekolah</a></li>
-        <li class="nav-item ms-lg-2"><a class="btn btn-dark btn-sm px-3 rounded-pill" href="map.php">Jelajahi Peta <span aria-hidden="true">↗</span></a></li>
+      <ul class="navbar-nav ms-auto align-items-lg-center site-nav-list">
+        <li class="nav-item"><a class="nav-link <?= $activePage === 'home' ? 'active' : '' ?>" href="index.php"><span>01</span> Beranda</a></li>
+        <li class="nav-item"><a class="nav-link <?= $activePage === 'map' ? 'active' : '' ?>" href="map.php"><span>02</span> Peta</a></li>
+        <li class="nav-item"><a class="nav-link <?= $activePage === 'data' ? 'active' : '' ?>" href="data.php"><span>03</span> Data sekolah</a></li>
       </ul>
     </div>
   </div>

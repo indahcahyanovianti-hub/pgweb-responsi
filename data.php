@@ -85,11 +85,13 @@ $startPage = max(1, $endPage - $windowSize + 1);
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="container page-container data-page-container">
-  <div class="page-intro">
-    <div class="eyebrow">DATABASE SEKOLAH</div>
-    <h1>Tabel data SPAB</h1>
-    <p>Telusuri informasi satuan pendidikan berdasarkan nama sekolah, wilayah, jenjang, maupun jenis ancaman yang tercatat.</p>
-  </div>
+  <header class="page-intro editorial-page-intro data-page-intro">
+    <div class="page-index">03 <span>/</span> REGISTER DATA</div>
+    <div class="page-title-row">
+      <div><h1>Data satuan <em>pendidikan.</em></h1><p>Telusuri rekaman sekolah SPAB berdasarkan nama, wilayah administratif, jenjang, dan jenis ancaman yang tercatat.</p></div>
+      <div class="page-side-note"><span>DATABASE</span><strong>MYSQL<br>SPAB-SLM</strong></div>
+    </div>
+  </header>
 
   <?php if (!$db): ?>
     <div class="alert alert-warning border-0 rounded-4">Database belum terhubung. Periksa konfigurasi pada <code>config/database.php</code>.</div>
@@ -97,7 +99,8 @@ require __DIR__ . '/includes/header.php';
     <div class="alert alert-danger border-0 rounded-4"><?= e($errorMessage) ?></div>
   <?php endif; ?>
 
-  <section class="card-panel data-toolbar mb-3" aria-label="Pencarian dan pengaturan tabel">
+  <section class="data-toolbar mb-3" aria-label="Pencarian dan pengaturan tabel">
+    <div class="filter-strip-heading"><span>QUERY DATA</span><span>CARI · ATUR TAMPILAN</span></div>
     <form method="get" action="data.php" class="row g-3 align-items-end">
       <div class="col-lg-7 col-md-6">
         <label for="q" class="form-label">Cari data sekolah</label>
@@ -133,7 +136,7 @@ require __DIR__ . '/includes/header.php';
     <a class="text-link small" href="map.php">Lihat persebaran pada peta <span aria-hidden="true">→</span></a>
   </div>
 
-  <div class="table-responsive data-preview">
+  <div class="table-responsive data-preview atlas-data-table-wrap">
     <table class="table align-middle mb-0">
       <thead>
         <tr>

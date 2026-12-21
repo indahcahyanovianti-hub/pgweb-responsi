@@ -4,125 +4,140 @@ $pageTitle = 'Beranda';
 $activePage = 'home';
 $stats = getDashboardStats();
 $dbReady = appPdo() !== null;
+$topThreats = array_slice($stats['byAncaman'], 0, 5);
+$maxThreat = $topThreats ? max(array_map(static fn($item) => (int)$item['total'], $topThreats)) : 0;
+$topRegions = array_slice($stats['byKapanewon'], 0, 6);
+$maxRegion = $topRegions ? max(array_map(static fn($item) => (int)$item['total'], $topRegions)) : 0;
 require __DIR__ . '/includes/header.php';
 ?>
-<main>
-  <section class="hero-section">
-    <div class="container hero-inner">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-7">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> WEBGIS TEMATIK · KABUPATEN SLEMAN</div>
-          <h1 class="hero-title">Pantau persebaran<br><span>sekolah SPAB.</span></h1>
-          <p class="hero-copy">Jelajahi persebaran Satuan Pendidikan Aman Bencana (SPAB) di Kabupaten Sleman melalui peta interaktif, ringkasan tiap kapanewon, dan tabel sekolah yang terintegrasi.</p>
-          <div class="d-flex flex-wrap gap-3 mt-4">
-            <a class="btn btn-primary btn-lg rounded-pill px-4" href="map.php">Jelajahi Peta <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline-dark btn-lg rounded-pill px-4" href="data.php">Lihat Data</a>
+<main class="home-page home-page-v4">
+  <?php if (!$dbReady): ?>
+    <div class="container pt-3"><div class="alert alert-warning">Database belum terhubung. Periksa konfigurasi pada <code>config/database.php</code>.</div></div>
+  <?php elseif ($stats['total'] === 0): ?>
+    <div class="container pt-3"><div class="alert alert-info">Database sudah terhubung, tetapi belum memiliki data SPAB.</div></div>
+  <?php endif; ?>
+
+  <section class="v4-hero">
+    <div class="container v4-container">
+      <div class="v4-topline">
+        <span><b>SPAB</b> MONITOR <i>/</i> ATLAS PENDIDIKAN</span>
+        <span>KABUPATEN SLEMAN <b>·</b> DIY <b>·</b> DATA 2014—2024</span>
+      </div>
+
+      <div class="v4-hero-grid">
+        <div class="v4-hero-copy">
+          <div class="v4-kicker"><span></span> WEBGIS TEMATIK · PENDIDIKAN & KESIAPSIAGAAN</div>
+          <h1>Sekolah siaga.<br><em>Data terbuka.</em></h1>
+          <p class="v4-hero-lead">Menelusuri lokasi dan karakteristik Satuan Pendidikan Aman Bencana di Kabupaten Sleman melalui peta yang bisa dijelajahi, bukan sekadar dilihat.</p>
+          <div class="v4-hero-actions">
+            <a href="map.php" class="v4-btn v4-btn-primary">Eksplorasi peta <span>↗</span></a>
+            <a href="data.php" class="v4-btn v4-btn-outline">Buka data sekolah <span>→</span></a>
           </div>
-          <p class="hero-footnote mt-4">Data sumber mencakup satuan pendidikan yang dibentuk pada periode 2014–2024.</p>
-          <p class="small text-secondary mt-2 mb-0">Dikembangkan oleh <strong class="text-dark">Indah Cahya Novianti</strong> · NIM 25/565798/SV/26994 · Proyek Responsi PGWEB 2026</p>
+          <div class="v4-author-line"><span>DIBUAT OLEH</span><strong>Indah Cahya Novianti</strong><i></i><span>RESPONSI PGWEB · 2026</span></div>
         </div>
-        <div class="col-lg-5">
-          <div class="hero-visual">
-            <div class="visual-chip chip-one">Sleman, DIY</div>
-            <div class="visual-map">
-              <div class="map-grid"></div>
-              <svg class="sleman-shape" viewBox="0 0 360 330" role="img" aria-label="Ilustrasi bentuk wilayah Sleman dengan titik sekolah">
-                <path d="M177 14 L218 25 L232 52 L269 58 L278 89 L315 106 L302 140 L329 169 L309 200 L319 227 L282 237 L270 270 L238 280 L217 311 L181 294 L157 315 L130 289 L91 294 L78 264 L45 252 L52 219 L28 195 L49 166 L36 137 L69 118 L73 84 L108 75 L119 45 L151 51 Z" fill="#dcefe8" stroke="#458b77" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M177 14 L181 294 M73 84 L309 200 M49 166 L282 237 M108 75 L238 280" stroke="#a5cdbd" stroke-width="1.5" stroke-dasharray="4 6" fill="none"/>
-                <g fill="#176c57" stroke="#fff" stroke-width="3">
-                  <circle cx="177" cy="67" r="7"/><circle cx="136" cy="109" r="7"/><circle cx="218" cy="120" r="7"/><circle cx="91" cy="168" r="7"/><circle cx="161" cy="178" r="7"/><circle cx="248" cy="195" r="7"/><circle cx="122" cy="238" r="7"/><circle cx="205" cy="258" r="7"/><circle cx="278" cy="145" r="7"/>
-                </g>
-              </svg>
-              <div class="map-label label-top">UTARA</div><div class="map-label label-bottom">SELATAN</div>
+
+        <div class="v4-photo-stage">
+          <figure class="v4-photo-main">
+            <img src="https://bpbd.slemankab.go.id/wp-content/uploads/2024/02/IMG_20240221_144709.jpg" alt="Dokumentasi kegiatan pembentukan Satuan Pendidikan Aman Bencana di SD Negeri Soprayan" fetchpriority="high">
+            <figcaption><span>DOKUMENTASI SPAB</span><b>SD N Soprayan · 2024</b></figcaption>
+          </figure>
+          <div class="v4-photo-aside">
+            <figure class="v4-photo-secondary">
+              <img src="https://bpbd.slemankab.go.id/wp-content/uploads/2024/02/WhatsApp-Image-2024-02-26-at-09.58.43.jpeg" alt="Peserta kegiatan pembentukan SPAB di SD Negeri Soprayan" loading="lazy">
+            </figure>
+            <div class="v4-photo-index"><span>DATASET INDEX</span><strong><?= number_format($stats['total']) ?></strong><small>REKAMAN LOKASI</small><i>SPAB / SLEMAN</i></div>
+          </div>
+          <div class="v4-photo-credit">FOTO: BPBD KABUPATEN SLEMAN · KEGIATAN 24 FEBRUARI 2024</div>
+        </div>
+      </div>
+
+      <div class="v4-stat-rail">
+        <div class="v4-stat-lead"><span>DATA DALAM ANGKA</span><strong>01—03</strong></div>
+        <div class="v4-stat"><strong><?= number_format($stats['total']) ?></strong><span>Rekaman lokasi</span></div>
+        <div class="v4-stat"><strong><?= number_format($stats['kapanewon']) ?></strong><span>Kapanewon tercatat</span></div>
+        <div class="v4-stat"><strong><?= number_format($stats['years']) ?></strong><span>Variasi tahun pembentukan</span></div>
+        <div class="v4-stat-note">JUMLAH BERDASARKAN<br>DATABASE SPAB MONITOR</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v4-story-section">
+    <div class="container v4-container">
+      <div class="v4-section-intro">
+        <div class="v4-section-index"><span>01</span> / KONTEKS</div>
+        <div><h2>SPAB bukan cuma<br><em>titik di peta.</em></h2><p>Di balik setiap rekaman terdapat satuan pendidikan dan proses penguatan kesiapsiagaan warga sekolah. SPAB MONITOR membantu menelusuri informasi lokasinya melalui data geospasial.</p></div>
+      </div>
+      <div class="v4-documentary-grid">
+        <figure class="v4-documentary-large">
+          <img src="https://bpbd.slemankab.go.id/wp-content/uploads/2024/02/WhatsApp-Image-2024-02-26-at-09.58.43.jpeg" alt="Dokumentasi peserta kegiatan pembentukan SPAB di SD Negeri Soprayan" loading="lazy">
+          <figcaption><b>01</b><span>PENGUKUHAN & GLADI LAPANG SPAB</span><a href="https://bpbd.slemankab.go.id/pembentukan-satuan-pendidikan-aman-bencana-spab-di-sd-n-soprayan/" target="_blank" rel="noopener">Lihat dokumentasi BPBD ↗</a></figcaption>
+        </figure>
+        <div class="v4-story-copy">
+          <span class="v4-story-label">KENAPA DIPETAKAN?</span>
+          <p class="v4-story-quote">“Informasi lokasi lebih mudah dibaca ketika terhubung dengan atribut dan konteks wilayahnya.”</p>
+          <p>Melalui satu aplikasi, pengguna dapat menelusuri nama sekolah, wilayah administratif, jenjang, tahun pembentukan, hingga jenis ancaman yang tercatat dalam dataset.</p>
+          <a href="map.php" class="v4-text-link">Mulai menelusuri data <b>↗</b></a>
+        </div>
+      </div>
+      <div class="v4-source-caption">DOKUMENTASI PENGUKUHAN DAN GLADI LAPANG SPAB DI SD NEGERI SOPRAYAN · SUMBER FOTO: BPBD KABUPATEN SLEMAN (2024)</div>
+    </div>
+  </section>
+
+  <section class="v4-insights-section">
+    <div class="container v4-container">
+      <div class="v4-section-intro v4-section-intro-dark">
+        <div class="v4-section-index"><span>02</span> / MEMBACA DATA</div>
+        <div><h2>Data punya<br><em>pola untuk dibaca.</em></h2><p>Ringkasan di bawah dihitung dari rekaman yang tersimpan pada database. Pilih peta untuk melihat lokasi dan menelusuri setiap atribut.</p></div>
+      </div>
+      <div class="v4-insight-grid">
+        <section class="v4-insight-panel">
+          <div class="v4-panel-top"><span>A / WILAYAH</span><span>HINGGA 06 TERATAS</span></div>
+          <h3>Rekaman per kapanewon</h3>
+          <p>Jumlah rekaman sekolah SPAB pada setiap kapanewon.</p>
+          <?php if ($topRegions): ?>
+            <div class="v4-bars v4-region-bars">
+              <?php foreach ($topRegions as $index => $item): $width = $maxRegion > 0 ? round(((int)$item['total'] / $maxRegion) * 100, 1) : 0; ?>
+                <div class="v4-bar-row"><div><span><?= e($item['kapanewon']) ?></span><b><?= number_format((int)$item['total']) ?></b></div><i><span style="width:<?= $width ?>%"></span></i></div>
+              <?php endforeach; ?>
             </div>
-            <div class="visual-chip chip-two"><span class="pulse-dot"></span> Peta persebaran SPAB</div>
-            <div class="visual-caption">INFORMASI GEOSPASIAL<br><strong>KABUPATEN SLEMAN</strong></div>
-          </div>
-        </div>
+          <?php else: ?><p class="v4-empty">Data wilayah belum tersedia.</p><?php endif; ?>
+          <small class="v4-panel-note">Jumlah rekaman, bukan persentase dari seluruh sekolah.</small>
+        </section>
+
+        <section class="v4-insight-panel v4-threat-panel">
+          <div class="v4-panel-top"><span>B / ATRIBUT</span><span>SESUAI NILAI SUMBER</span></div>
+          <h3>Ancaman yang tercatat</h3>
+          <p>Kategori mengikuti isi kolom ancaman pada dataset SPAB.</p>
+          <?php if ($topThreats): ?>
+            <div class="v4-threat-list">
+              <?php foreach ($topThreats as $index => $item): ?>
+                <div class="v4-threat-row"><span class="v4-threat-number">0<?= $index + 1 ?></span><strong><?= e($item['ancaman']) ?></strong><b><?= number_format((int)$item['total']) ?></b></div>
+              <?php endforeach; ?>
+            </div>
+          <?php else: ?><p class="v4-empty">Kategori ancaman belum tersedia.</p><?php endif; ?>
+          <small class="v4-panel-note">Kategori atribut, bukan klasifikasi tingkat risiko.</small>
+        </section>
+      </div>
+      <div class="v4-insight-footer"><span>DATA UTAMA: 2014—2024</span><span>SUMBER: BPBD KABUPATEN SLEMAN</span><a href="data.php">Lihat seluruh rekaman ↗</a></div>
+    </div>
+  </section>
+
+  <section class="v4-explore-section">
+    <div class="container v4-container">
+      <div class="v4-explore-heading"><div><div class="v4-section-index"><span>03</span> / PILIH RUANG EKSPLORASI</div><h2>Tiga cara membaca<br><em>data SPAB.</em></h2></div><p>Mulai dari ringkasan, pindah ke peta, atau telusuri atribut pada tabel.</p></div>
+      <div class="v4-explore-grid">
+        <a href="index.php" class="v4-explore-card v4-explore-home"><span class="v4-explore-no">01</span><div class="v4-explore-mark">↗</div><div><small>OVERVIEW</small><h3>Beranda</h3><p>Ringkasan rekaman dan gambaran karakteristik data.</p></div></a>
+        <a href="map.php" class="v4-explore-card v4-explore-map"><span class="v4-explore-no">02</span><div class="v4-explore-mark">⌖</div><div><small>SPATIAL EXPLORER</small><h3>Peta interaktif</h3><p>Telusuri lokasi, simbol, legenda, filter, dan layer peta.</p></div></a>
+        <a href="data.php" class="v4-explore-card v4-explore-data"><span class="v4-explore-no">03</span><div class="v4-explore-mark">▤</div><div><small>DATA REGISTER</small><h3>Data sekolah</h3><p>Cari dan baca atribut sekolah melalui tabel berpaginasi.</p></div></a>
       </div>
     </div>
   </section>
 
-  <section class="container stats-wrap">
-    <?php if (!$dbReady): ?>
-      <div class="alert alert-warning rounded-4 border-0 mb-4">Database belum terhubung. Buat database melalui `database.sql`, lalu jalankan `import_spab.php` untuk mengisi data awal.</div>
-    <?php elseif ($stats['total'] === 0): ?>
-      <div class="alert alert-info rounded-4 border-0 mb-4">Database sudah terhubung, tetapi belum memiliki data. Jalankan `import_spab.php` satu kali untuk mengambil data dari sumber resmi.</div>
-    <?php endif; ?>
-    <div class="row g-3">
-      <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon">◎</div><div class="stat-value"><?= number_format($stats['total']) ?></div><div class="stat-label">Satuan pendidikan dalam database</div></div></div>
-      <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon">⌖</div><div class="stat-value"><?= number_format($stats['kapanewon']) ?></div><div class="stat-label">Kapanewon tercatat</div></div></div>
-      <div class="col-12 col-lg-4"><div class="stat-card"><div class="stat-icon">◷</div><div class="stat-value"><?= number_format($stats['years']) ?></div><div class="stat-label">Variasi tahun pembentukan</div></div></div>
+  <section class="v4-credits-section">
+    <div class="container v4-container v4-credits-row">
+      <div><span>SUMBER DATA UTAMA</span><strong>BPBD Kabupaten Sleman · Portal Satu Data Bencana Indonesia</strong><small>Periode data pada deskripsi dataset: 2014–2024.</small></div>
+      <a href="https://bpbd.slemankab.go.id/pembentukan-satuan-pendidikan-aman-bencana-spab-di-sd-n-soprayan/" target="_blank" rel="noopener">Sumber dokumentasi foto: BPBD Sleman ↗</a>
     </div>
-  </section>
-
-  <section class="container content-section">
-    <div class="section-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
-      <div><div class="eyebrow">RINGKASAN WILAYAH</div><h2>Bagaimana persebaran SPAB di setiap kapanewon?</h2><p>Grafik berikut merangkum jumlah satuan pendidikan SPAB yang tercatat pada dataset di setiap kapanewon.</p></div>
-      <a class="text-link" href="map.php">Buka WebGIS <span>→</span></a>
-    </div>
-    <?php if ($stats['byKapanewon']):
-      $maxByKapanewon = max(array_map(static fn($item) => (int)$item['total'], $stats['byKapanewon']));
-    ?>
-      <div class="distribution-card mt-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-          <div><h3 class="h5 fw-bold mb-1">Jumlah SPAB per kapanewon</h3><p class="small text-secondary mb-0">Berdasarkan rekaman yang tersedia dalam dataset sumber.</p></div>
-          <span class="small text-secondary">8 wilayah teratas</span>
-        </div>
-        <?php foreach ($stats['byKapanewon'] as $item):
-          $barWidth = $maxByKapanewon > 0 ? round(((int)$item['total'] / $maxByKapanewon) * 100, 1) : 0;
-        ?>
-          <div class="distribution-row">
-            <div class="distribution-label"><span><?= e($item['kapanewon']) ?></span><strong><?= number_format((int)$item['total']) ?></strong></div>
-            <div class="distribution-track"><div class="distribution-bar" style="width: <?= $barWidth ?>%"></div></div>
-          </div>
-        <?php endforeach; ?>
-        <p class="small text-secondary mt-3 mb-0">Jumlah rekaman SPAB bukan persentase dari seluruh sekolah dan tidak menunjukkan tingkat risiko atau jaminan keamanan suatu wilayah.</p>
-      </div>
-    <?php else: ?>
-      <div class="empty-state mt-4">Ringkasan persebaran per kapanewon akan muncul setelah data berhasil diimpor.</div>
-    <?php endif; ?>
-
-    <?php if ($stats['byAncaman']):
-      $maxByAncaman = max(array_map(static fn($item) => (int)$item['total'], $stats['byAncaman']));
-    ?>
-      <div class="distribution-card mt-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-          <div>
-            <div class="eyebrow">ATRIBUT DATA</div>
-            <h3 class="h5 fw-bold mt-2 mb-1">Jenis ancaman yang tercatat</h3>
-            <p class="small text-secondary mb-0">Pengelompokan berdasarkan nilai pada kolom ancaman di dataset sumber.</p>
-          </div>
-          <span class="small text-secondary">Maksimal 8 kategori terbanyak</span>
-        </div>
-        <?php foreach ($stats['byAncaman'] as $item):
-          $barWidth = $maxByAncaman > 0 ? round(((int)$item['total'] / $maxByAncaman) * 100, 1) : 0;
-        ?>
-          <div class="distribution-row">
-            <div class="distribution-label"><span><?= e($item['ancaman']) ?></span><strong><?= number_format((int)$item['total']) ?></strong></div>
-            <div class="distribution-track"><div class="distribution-bar threat-distribution-bar" style="width: <?= $barWidth ?>%"></div></div>
-          </div>
-        <?php endforeach; ?>
-        <p class="small text-secondary mt-3 mb-0">Kategori mengikuti pencatatan sumber data. Jumlah rekaman tidak menunjukkan tingkat risiko, intensitas ancaman, maupun jaminan keamanan sekolah.</p>
-      </div>
-    <?php endif; ?>
-
-    <div class="row g-3 mt-4">
-      <div class="col-md-4"><div class="feature-card"><div class="feature-number">01</div><h3>Pemetaan lokasi</h3><p>Jelajahi persebaran satuan pendidikan melalui peta interaktif berbasis LeafletJS.</p></div></div>
-      <div class="col-md-4"><div class="feature-card"><div class="feature-number">02</div><h3>Perbandingan wilayah</h3><p>Lihat jumlah rekaman SPAB per kapanewon sebagai ringkasan persebaran dataset.</p></div></div>
-      <div class="col-md-4"><div class="feature-card"><div class="feature-number">03</div><h3>Informasi sekolah</h3><p>Telusuri nama sekolah, wilayah administratif, jenjang, status, tahun, dan atribut yang tersedia.</p></div></div>
-    </div>
-  </section>
-
-  <section class="container content-section pb-5">
-    <div class="section-heading"><div class="eyebrow">DATA TERBARU</div><h2>Contoh satuan pendidikan.</h2></div>
-    <?php if ($stats['latest']): ?>
-      <div class="table-responsive data-preview"><table class="table align-middle mb-0"><thead><tr><th>Nama sekolah</th><th>Kapanewon</th><th>Jenjang</th><th>Tahun</th></tr></thead><tbody>
-      <?php foreach ($stats['latest'] as $row): ?><tr><td class="fw-semibold"><?= e($row['school_name']) ?></td><td><?= e($row['kapanewon']) ?></td><td><?= e($row['jenjang']) ?></td><td><?= e($row['tahun']) ?></td></tr><?php endforeach; ?>
-      </tbody></table></div>
-    <?php else: ?>
-      <div class="empty-state">Contoh data akan tampil setelah proses impor berhasil dijalankan.</div>
-    <?php endif; ?>
   </section>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>
