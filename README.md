@@ -9,11 +9,11 @@ SPAB MONITOR adalah WebGIS tematik untuk menelusuri lokasi dan karakteristik Sat
 ### Beranda
 ![Landing Page](assets/screenshots/landing-page.png)
 
-### Peta Interaktif
-![Peta Interaktif](assets/screenshots/peta-interaktif.png)
-
 ### Filter Peta
 ![Filter Peta](assets/screenshots/filter-peta.png)
+
+### Peta Interaktif
+![Peta Interaktif](assets/screenshots/peta-interaktif.png)
 
 ### Data Sekolah
 ![Data Sekolah](assets/screenshots/data-sekolah.png)
